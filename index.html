@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAVAC IT Key Works · Where We Stand</title>
+<style>
+:root {
+  --navy: #1B3A6B;
+  --navy-dark: #0F2547;
+  --accent: #2E7AC9;
+  --accent-light: #E6F0FB;
+  --success: #2E8B57;
+  --success-light: #E8F5EE;
+  --warning: #D97706;
+  --warning-light: #FEF3C7;
+  --danger: #C0392B;
+  --bg: #FAFBFC;
+  --surface: #FFFFFF;
+  --text: #1F2937;
+  --text-muted: #6B7280;
+  --text-light: #9CA3AF;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  font-size: 14px;
+  padding: 32px 16px;
+}
+.container { max-width: 980px; margin: 0 auto; }
+
+/* Header */
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-bottom: 16px; border-bottom: 2px solid var(--navy); }
+.header h1 { color: var(--navy); font-size: 24px; font-weight: 600; letter-spacing: -0.3px; }
+.header .subtitle { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+.header-actions { display: flex; gap: 8px; }
+.btn { padding: 7px 14px; font-size: 13px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: 6px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.btn:hover { background: var(--bg); border-color: var(--text-light); }
+.btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
+.btn-primary:hover { background: var(--navy-dark); border-color: var(--navy-dark); }
+
+/* Section heading */
+.section-title { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; margin: 32px 0 12px; }
+.section-title:first-of-type { margin-top: 24px; }
+
+/* Project card */
+.proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px 28px; margin-bottom: 16px; }
+.proj-card .header-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+.proj-card h2 { font-size: 17px; font-weight: 600; color: var(--text); }
+.proj-card .meta { font-size: 12px; color: var(--text-muted); }
+.proj-card .goal { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+.vendor-pill { display: inline-block; font-size: 11px; padding: 2px 9px; background: var(--bg); color: var(--text-muted); border-radius: 999px; margin-left: 6px; border: 1px solid var(--border); }
+
+/* Phase progression */
+.phases { display: flex; align-items: flex-start; margin: 16px 0 10px; padding: 0 8px; }
+.phase { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; }
+.phase-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; border: 2px solid var(--border-strong); background: var(--surface); color: var(--text-muted); z-index: 2; position: relative; }
+.phase-dot.done { background: var(--success); border-color: var(--success); color: white; }
+.phase-dot.active { background: var(--accent); border-color: var(--accent); color: white; box-shadow: 0 0 0 5px var(--accent-light); }
+.phase-line { position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border-strong); z-index: 1; }
+.phase-line.done { background: var(--success); }
+.phase:last-child .phase-line { display: none; }
+.phase-label { font-size: 11px; color: var(--text-muted); margin-top: 10px; text-align: center; line-height: 1.3; font-weight: 500; padding: 0 4px; }
+.phase-label.done { color: var(--success); }
+.phase-label.active { color: var(--accent); font-weight: 600; }
+.now-marker { font-size: 10px; font-weight: 600; color: var(--accent); background: var(--accent-light); padding: 2px 7px; border-radius: 999px; display: inline-block; margin-top: 3px; }
+
+/* Progress bar */
+.bar-bg { background: var(--bg); border-radius: 999px; height: 6px; overflow: hidden; margin-top: 18px; border: 1px solid var(--border); }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.5s ease; }
+.bar-fill.done { background: var(--success); }
+.bar-info { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+.bar-info .pct { font-weight: 600; color: var(--text); }
+
+/* Info grid */
+.info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.info-cell { display: flex; flex-direction: column; gap: 3px; }
+.info-label { font-size: 10px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.info-value { font-size: 13px; color: var(--text); font-weight: 500; }
+.info-value.warn { color: var(--warning); }
+.info-value.danger { color: var(--danger); }
+.info-value.info { color: var(--accent); }
+.info-value.success { color: var(--success); }
+
+/* Next action */
+.next-action { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--warning-light); border: 1px solid #FBBF24; border-radius: 8px; margin-top: 16px; font-size: 12.5px; color: #78350F; }
+.next-action::before { content: "→"; font-weight: 700; font-size: 14px; }
+
+/* Final step (not counted in progress) */
+.final-step { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; background: #F3F4F6; border: 1px dashed var(--border-strong); border-radius: 8px; margin-top: 8px; font-size: 12.5px; color: var(--text-muted); }
+.final-step .star { color: var(--accent); font-weight: 700; font-size: 14px; line-height: 1.5; }
+.final-step .content { flex: 1; }
+.final-step .content .label { font-weight: 600; color: var(--text); }
+.final-step .content .desc { display: block; margin-top: 2px; }
+.final-step .owner { font-size: 11px; padding: 2px 8px; background: var(--surface); color: var(--text-muted); border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+
+/* Detail toggle */
+.detail-toggle { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; background: var(--accent-light); border: 1.5px solid var(--accent); border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 16px; width: 100%; transition: all 0.15s; font-family: inherit; letter-spacing: 0.2px; }
+.detail-toggle:hover { background: var(--accent); color: white; box-shadow: 0 2px 8px rgba(46, 122, 201, 0.25); }
+.detail-toggle:hover .arrow { color: white; }
+.detail-toggle .arrow { transition: transform 0.2s; font-size: 11px; color: var(--accent); }
+.detail-toggle.open { background: var(--surface); border-color: var(--border-strong); color: var(--text-muted); }
+.detail-toggle.open .arrow { transform: rotate(180deg); color: var(--text-muted); }
+.detail-toggle.open:hover { background: var(--bg); color: var(--text); box-shadow: none; }
+
+/* Detail section */
+.detail-section { display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.detail-section.open { display: block; }
+.milestone-pills { display: flex; gap: 6px; margin-bottom: 18px; }
+.ms-pill { flex: 1; padding: 9px 6px; border-radius: 6px; text-align: center; cursor: pointer; border: 1px solid var(--border); background: var(--surface); transition: all 0.15s; }
+.ms-pill:hover { background: var(--bg); }
+.ms-pill.done { background: var(--success-light); border-color: var(--success); }
+.ms-pill.done .ms-id { color: var(--success); }
+.ms-pill.done .ms-title { color: var(--success); }
+.ms-pill.active { background: var(--accent-light); border-color: var(--accent); border-width: 2px; padding: 8px 5px; }
+.ms-pill.active .ms-id, .ms-pill.active .ms-title { color: var(--accent); }
+.ms-id { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+.ms-title { font-size: 11px; color: var(--text); margin-top: 2px; font-weight: 500; line-height: 1.3; }
+
+/* Task list */
+.task-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 0 4px; }
+.task-header h3 { font-size: 13px; font-weight: 600; color: var(--text); }
+.task-header .count { font-size: 11px; color: var(--text-muted); }
+.task-row { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 6px; transition: background 0.1s; cursor: pointer; }
+.task-row:hover { background: var(--bg); }
+.task-row.done .task-name { text-decoration: line-through; color: var(--text-light); }
+.task-check { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--border-strong); display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--surface); transition: all 0.15s; }
+.task-check.checked { background: var(--success); border-color: var(--success); color: white; font-size: 12px; }
+.task-name { font-size: 13px; flex: 1; }
+.task-owner { font-size: 11px; color: var(--text-muted); background: var(--bg); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+.task-owner.vendor { background: var(--warning-light); color: #78350F; border-color: #FBBF24; }
+.task-meta { font-size: 11px; color: var(--text-muted); min-width: 90px; text-align: right; }
+
+/* Notes */
+.notes-section { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+.notes-section label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; display: block; margin-bottom: 8px; }
+.notes-area { width: 100%; min-height: 70px; padding: 10px 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; font-family: inherit; font-size: 13px; color: var(--text); resize: vertical; line-height: 1.5; }
+.notes-area:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+
+/* Footer */
+.footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-light); }
+
+/* Print */
+@media print {
+  body { background: white; padding: 0; font-size: 11px; }
+  .header-actions, .detail-toggle, .notes-area { display: none !important; }
+  .detail-section { display: block !important; }
+  .proj-card { break-inside: avoid; border: 1px solid #ccc; }
+  .next-action, .final-step, .ms-pill, .phase-dot, .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  body { padding: 16px 8px; }
+  .proj-card { padding: 18px 16px; }
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+  .phase-label { font-size: 10px; }
+  .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header class="header">
+  <div>
+    <h1>NAVAC IT Key Works</h1>
+    <div class="subtitle">Project status and milestone tracking</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="window.print()">Print</button>
+    <button class="btn" onclick="resetAll()">Reset</button>
+  </div>
+</header>
+
+<div class="section-title">Where We Stand</div>
+
+<!-- PROJECT 1: CENTRALIZED DATA CENTER -->
+<div class="proj-card" id="proj1">
+  <div class="header-row">
+    <h2>1. Centralized Data Center</h2>
+    <span class="meta">Owner: Cain / Jaedon<span class="vendor-pill">+ Marathon</span></span>
+  </div>
+  <div class="goal">Goal: Centralize company data · Strengthen security · Enable remote access · Unify M365 license management</div>
+
+  <div class="phases" id="p1-phases"></div>
+
+  <div class="bar-bg"><div class="bar-fill" id="p1-bar"></div></div>
+  <div class="bar-info">
+    <span>Overall progress</span>
+    <span><span class="pct" id="p1-pct">0%</span> &middot; Phase <span id="p1-phase-num">1</span> of 5</span>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-cell">
+      <span class="info-label">Start</span>
+      <span class="info-value">Feb 1, 2026</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-label">Target completion</span>
+      <span class="info-value">May 29, 2026</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-label">Time status</span>
+      <span class="info-value" id="p1-days">—</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-label">Current phase</span>
+      <span class="info-value info" id="p1-current">—</span>
+    </div>
+  </div>
+
+  <div class="next-action">Next: May 13 — Department rollout begins (Wed AM Logistics → Tue PM Executive Office)</div>
+
+  <button class="detail-toggle" onclick="toggleDetail('p1')"><span>View detailed tasks</span><span class="arrow">▼</span></button>
+
+  <div class="detail-section" id="p1-detail">
+    <div class="milestone-pills" id="p1-pills"></div>
+    <div id="p1-tasks"></div>
+    <div class="notes-section">
+      <label>Notes</label>
+      <textarea class="notes-area" id="p1-notes" placeholder="Status updates, blockers, decisions..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 2: EDI INTEGRATION -->
+<div class="proj-card" id="proj2">
+  <div class="header-row">
+    <h2>2. EDI Integration</h2>
+    <span class="meta">Owner: Cain / Ana<span class="vendor-pill">+ LBMX</span><span class="vendor-pill">+ SPS</span></span>
+  </div>
+  <div class="goal">Goal: Automate orders from 51 customers · Eliminate manual NetSuite entry · Enable new EDI customer onboarding</div>
+
+  <div class="phases" id="p2-phases"></div>
+
+  <div class="bar-bg"><div class="bar-fill" id="p2-bar"></div></div>
+  <div class="bar-info">
+    <span>Overall progress</span>
+    <span><span class="pct" id="p2-pct">0%</span> &middot; Phase <span id="p2-phase-num">1</span> of 5</span>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-cell">
+      <span class="info-label">Start</span>
+      <span class="info-value">Feb 1, 2026</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-label">Target completion</span>
+      <span class="info-value">Jun 20, 2026</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-label">Time status</span>
+      <span class="info-value" id="p2-days">—</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-label">Current phase</span>
+      <span class="info-value info" id="p2-current">—</span>
+    </div>
+  </div>
+
+  <div class="next-action">Next: Complete final test sign-off, then enable Customer Portal Manual Operation (target May 22)</div>
+
+  <button class="detail-toggle" onclick="toggleDetail('p2')"><span>View detailed tasks</span><span class="arrow">▼</span></button>
+
+  <div class="detail-section" id="p2-detail">
+    <div class="milestone-pills" id="p2-pills"></div>
+    <div id="p2-tasks"></div>
+    <div class="notes-section">
+      <label>Notes</label>
+      <textarea class="notes-area" id="p2-notes" placeholder="Status updates, blockers, decisions..."></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>NAVAC Inc. · IT Department</span>
+  <span id="last-updated">Last updated: —</span>
+</div>
+
+</div>
+
+<script>
+const SEED = {
+  p1: {
+    name: "Centralized Data Center",
+    target: "2026-05-29",
+    phases: [
+      { id: 'P1', name: 'Plan & Scope', weight: 25, tasks: [
+        { id: 'p1-1-1', name: 'Requirements & scope finalized', owner: 'Jaedon', done: true },
+        { id: 'p1-1-2', name: 'M365 license sizing approved', owner: 'Jaedon', done: true },
+        { id: 'p1-1-3', name: 'Vendor (Marathon) contracted', owner: 'Jaedon', done: true },
+      ]},
+      { id: 'P2', name: 'Build', weight: 25, tasks: [
+        { id: 'p1-2-1', name: 'M365 tenant provisioned', owner: 'Marathon', vendor: true, done: true },
+        { id: 'p1-2-2', name: 'SharePoint/OneDrive structure deployed', owner: 'Marathon', vendor: true, done: true },
+        { id: 'p1-2-3', name: 'Entra ID configured', owner: 'Marathon', vendor: true, done: true },
+      ]},
+      { id: 'P3', name: 'Secure', weight: 30, tasks: [
+        { id: 'p1-3-1', name: 'Intune MDM enrolled (70 devices)', owner: 'Cain', done: true },
+        { id: 'p1-3-2', name: 'DLP policies configured', owner: 'Marathon', vendor: true, done: true },
+        { id: 'p1-3-3', name: 'Sensitivity labels (3-tier) applied', owner: 'Cain', done: true },
+        { id: 'p1-3-4', name: 'SOP documentation completed', owner: 'Jaedon', done: true },
+        { id: 'p1-3-5', name: 'IT team trained', owner: 'Cain', done: true },
+      ]},
+      { id: 'P4', name: 'Rollout', weight: 10, tasks: [
+        { id: 'p1-4-1', name: 'Wed AM — Logistics migration', owner: 'Cain', meta: 'May 13', done: false },
+        { id: 'p1-4-2', name: 'Wed PM — IT migration', owner: 'Cain', meta: 'May 13', done: false },
+        { id: 'p1-4-3', name: 'Thu AM — Tech Support migration', owner: 'Cain', meta: 'May 14', done: false },
+        { id: 'p1-4-4', name: 'Thu PM — Sales Support migration', owner: 'Cain', meta: 'May 14', done: false },
+        { id: 'p1-4-5', name: 'Fri AM — Accounting migration', owner: 'Cain', meta: 'May 15', done: false },
+        { id: 'p1-4-6', name: 'Fri PM — Product migration', owner: 'Cain', meta: 'May 15', done: false },
+        { id: 'p1-4-7', name: 'Mon AM — Marketing migration', owner: 'Cain', meta: 'May 18', done: false },
+        { id: 'p1-4-8', name: 'Mon PM — Sales HVAC migration', owner: 'Cain', meta: 'May 18', done: false },
+        { id: 'p1-4-9', name: 'Tue AM — Sales VT migration', owner: 'Cain', meta: 'May 19', done: false },
+        { id: 'p1-4-10', name: 'Tue PM — Executive Office migration', owner: 'Cain', meta: 'May 19', done: false },
+      ]},
+      { id: 'P5', name: 'Individual Setup', weight: 10, tasks: [
+        { id: 'p1-5-1', name: 'Day 1 — Individual user setup support', owner: 'Cain', meta: 'May 20 (Wed)', done: false },
+        { id: 'p1-5-2', name: 'Day 2 — Individual user setup support', owner: 'Cain', meta: 'May 21 (Thu)', done: false },
+        { id: 'p1-5-3', name: 'Day 3 — Individual user setup support', owner: 'Cain', meta: 'May 22 (Fri)', done: false },
+        { id: 'p1-5-4', name: 'Day 4 — Individual user setup support', owner: 'Cain', meta: 'May 26 (Tue)', done: false },
+        { id: 'p1-5-5', name: 'Day 5 — Individual user setup support', owner: 'Cain', meta: 'May 27 (Wed)', done: false },
+        { id: 'p1-5-6', name: 'Day 6 — Individual user setup support', owner: 'Cain', meta: 'May 28 (Thu)', done: false },
+        { id: 'p1-5-7', name: 'Day 7 — Final adoption review & sign-off', owner: 'Cain / Jaedon', meta: 'May 29 (Fri)', done: false },
+      ]},
+    ],
+    notes: ''
+  },
+  p2: {
+    name: "EDI Integration",
+    target: "2026-06-20",
+    phases: [
+      { id: 'P1', name: 'Contract', weight: 25, tasks: [
+        { id: 'p2-1-1', name: 'LBMX agreement signed', owner: 'Jaedon', done: true },
+        { id: 'p2-1-2', name: 'SPS Commerce agreement signed', owner: 'Jaedon', done: true },
+        { id: 'p2-1-3', name: 'Customer EDI mapping list (51 customers) compiled', owner: 'Ana', done: true },
+      ]},
+      { id: 'P2', name: 'Connect', weight: 25, tasks: [
+        { id: 'p2-2-1', name: 'LBMX–SPS connector configured', owner: 'LBMX', vendor: true, done: true },
+        { id: 'p2-2-2', name: 'Connection validated end-to-end', owner: 'SPS', vendor: true, done: true },
+        { id: 'p2-2-3', name: 'NAVAC business requirements delivered to vendors', owner: 'Ana / Cain', done: true },
+      ]},
+      { id: 'P3', name: 'Test', weight: 25, tasks: [
+        { id: 'p2-3-1', name: '850 PO document testing', owner: 'SPS / LBMX', vendor: true, meta: 'May 5–7', done: true },
+        { id: 'p2-3-2', name: '855/856 ASN document testing', owner: 'SPS / LBMX', vendor: true, meta: 'May 8–13', done: true },
+        { id: 'p2-3-3', name: '810 Invoice document testing', owner: 'SPS / LBMX', vendor: true, meta: 'May 18–21', done: true },
+        { id: 'p2-3-4', name: 'NAVAC validation of test results', owner: 'Ana / Cain', done: true },
+        { id: 'p2-3-5', name: 'Final test sign-off', owner: 'Ana', done: false },
+      ]},
+      { id: 'P4', name: 'Manual Operation', weight: 15, tasks: [
+        { id: 'p2-4-1', name: 'Customer portal activated for EDI submissions', owner: 'Cain', meta: 'May 22', done: false },
+        { id: 'p2-4-2', name: 'Manual NetSuite entry workflow established', owner: 'Ana', done: false },
+        { id: 'p2-4-3', name: 'Operator training', owner: 'Ana', done: false },
+        { id: 'p2-4-4', name: 'Pilot operation (Daikin / Gemaire / SupplyHouse)', owner: 'Ana / Cain', done: false },
+      ]},
+      { id: 'P5', name: 'Full Automation', weight: 10, tasks: [
+        { id: 'p2-5-1', name: 'SPS ↔ NetSuite full mapping complete (parallel work)', owner: 'SPS', vendor: true, meta: 'by Jun 20', done: false },
+        { id: 'p2-5-2', name: 'End-to-end automation testing', owner: 'Cain', done: false },
+        { id: 'p2-5-3', name: 'Customer notification via LBMX & automation go-live', owner: 'Ana / LBMX', done: false },
+      ]},
+    ],
+    notes: ''
+  }
+};
+
+const STORAGE_KEY = 'navac-it-key-works-v3';
+let state = JSON.parse(JSON.stringify(SEED));
+let activeView = { p1: 'P4', p2: 'P3' };
+let openDetails = { p1: false, p2: false };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved.state) {
+        for (const k of ['p1', 'p2']) {
+          if (!saved.state[k] || !saved.state[k].phases) continue;
+          saved.state[k].phases.forEach((sp, pi) => {
+            if (!state[k].phases[pi]) return;
+            sp.tasks.forEach((st, ti) => {
+              if (state[k].phases[pi].tasks[ti]) {
+                state[k].phases[pi].tasks[ti].done = st.done;
+              }
+            });
+          });
+          state[k].notes = saved.state[k].notes || '';
+        }
+      }
+      if (saved.activeView) activeView = saved.activeView;
+      if (saved.lastUpdated) {
+        document.getElementById('last-updated').textContent = 'Last updated: ' + saved.lastUpdated;
+      }
+    }
+  } catch (e) { console.error(e); }
+}
+
+function saveState() {
+  const now = new Date();
+  const ts = now.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  document.getElementById('last-updated').textContent = 'Last updated: ' + ts;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, activeView, lastUpdated: ts }));
+  } catch (e) { console.error(e); }
+}
+
+function phasePct(phase) {
+  if (!phase.tasks.length) return 0;
+  const done = phase.tasks.filter(t => t.done).length;
+  return (done / phase.tasks.length) * 100;
+}
+
+function projectPct(proj) {
+  let total = 0;
+  let totalWeight = 0;
+  proj.phases.forEach(p => {
+    const w = p.weight || (100 / proj.phases.length);
+    total += (phasePct(p) / 100) * w;
+    totalWeight += w;
+  });
+  if (totalWeight === 0) return 0;
+  return Math.round((total / totalWeight) * 100);
+}
+
+function currentPhaseIndex(proj) {
+  for (let i = 0; i < proj.phases.length; i++) {
+    if (phasePct(proj.phases[i]) < 100) return i;
+  }
+  return proj.phases.length - 1;
+}
+
+function daysRemaining(targetStr) {
+  if (!targetStr) return null;
+  const target = new Date(targetStr + 'T00:00:00');
+  if (isNaN(target.getTime())) return null;
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  target.setHours(0, 0, 0, 0);
+  const diff = Math.round((target - now) / (1000 * 60 * 60 * 24));
+  return diff;
+}
+
+function formatTimeStatus(days) {
+  if (days === null || isNaN(days)) return { text: '—', cls: '' };
+  if (days > 30) return { text: 'On track — ' + days + ' days left', cls: 'success' };
+  if (days > 7) return { text: days + ' days left', cls: 'info' };
+  if (days > 0) return { text: days + ' days left', cls: 'warn' };
+  if (days === 0) return { text: 'Due today', cls: 'warn' };
+  return { text: Math.abs(days) + ' days past target', cls: 'danger' };
+}
+
+function renderPhases(projKey) {
+  const proj = state[projKey];
+  const container = document.getElementById(projKey + '-phases');
+  const currIdx = currentPhaseIndex(proj);
+  container.innerHTML = '';
+  proj.phases.forEach((p, idx) => {
+    const pct = phasePct(p);
+    const isDone = pct === 100;
+    const isActive = idx === currIdx && !isDone;
+    const dotClass = isDone ? 'done' : (isActive ? 'active' : '');
+    const labelClass = isDone ? 'done' : (isActive ? 'active' : '');
+    const lineClass = isDone ? 'done' : '';
+    const dotContent = isDone ? '✓' : String(idx + 1);
+    const nowLabel = isActive ? '<div class="now-marker">NOW</div>' : '';
+    const div = document.createElement('div');
+    div.className = 'phase';
+    div.innerHTML =
+      '<div class="phase-dot ' + dotClass + '">' + dotContent + '</div>' +
+      '<div class="phase-line ' + lineClass + '"></div>' +
+      '<div class="phase-label ' + labelClass + '">' + p.name + nowLabel + '</div>';
+    container.appendChild(div);
+  });
+}
+
+function renderSummary(projKey) {
+  const proj = state[projKey];
+  const pct = projectPct(proj);
+  const currIdx = currentPhaseIndex(proj);
+  const days = daysRemaining(proj.target);
+  const timeStatus = formatTimeStatus(days);
+  document.getElementById(projKey + '-pct').textContent = pct + '%';
+  const bar = document.getElementById(projKey + '-bar');
+  bar.style.width = pct + '%';
+  bar.classList.toggle('done', pct === 100);
+  document.getElementById(projKey + '-phase-num').textContent = currIdx + 1;
+  document.getElementById(projKey + '-current').textContent = proj.phases[currIdx].name;
+  const daysEl = document.getElementById(projKey + '-days');
+  daysEl.textContent = timeStatus.text;
+  daysEl.className = 'info-value ' + timeStatus.cls;
+}
+
+function renderPills(projKey) {
+  const proj = state[projKey];
+  const container = document.getElementById(projKey + '-pills');
+  container.innerHTML = '';
+  proj.phases.forEach(p => {
+    const pct = phasePct(p);
+    const isDone = pct === 100;
+    const isActive = activeView[projKey] === p.id;
+    const cls = isDone ? 'done' : (isActive ? 'active' : '');
+    const div = document.createElement('div');
+    div.className = 'ms-pill ' + cls;
+    div.onclick = () => { activeView[projKey] = p.id; render(); saveState(); };
+    div.innerHTML = '<div class="ms-id">' + p.id + (isDone ? ' ✓' : '') + '</div><div class="ms-title">' + p.name + '</div>';
+    container.appendChild(div);
+  });
+}
+
+function renderTasks(projKey) {
+  const proj = state[projKey];
+  const phase = proj.phases.find(p => p.id === activeView[projKey]) || proj.phases[0];
+  const done = phase.tasks.filter(t => t.done).length;
+  const container = document.getElementById(projKey + '-tasks');
+  let html = '<div class="task-header"><h3>' + phase.id + ' · ' + phase.name + '</h3><span class="count">' + done + ' of ' + phase.tasks.length + ' complete</span></div><div>';
+  phase.tasks.forEach(t => {
+    const ownerClass = t.vendor ? 'task-owner vendor' : 'task-owner';
+    const checked = t.done ? 'checked' : '';
+    const doneClass = t.done ? 'done' : '';
+    const check = t.done ? '✓' : '';
+    const metaHtml = t.meta ? '<div class="task-meta">' + t.meta + '</div>' : '';
+    html += '<div class="task-row ' + doneClass + '" onclick="toggleTask(\'' + projKey + '\', \'' + t.id + '\')">' +
+      '<div class="task-check ' + checked + '">' + check + '</div>' +
+      '<div class="task-name">' + t.name + '</div>' +
+      '<div class="' + ownerClass + '">' + t.owner + '</div>' +
+      metaHtml +
+    '</div>';
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function toggleTask(projKey, taskId) {
+  const proj = state[projKey];
+  for (const p of proj.phases) {
+    const t = p.tasks.find(x => x.id === taskId);
+    if (t) { t.done = !t.done; break; }
+  }
+  render();
+  saveState();
+}
+
+function toggleDetail(projKey) {
+  openDetails[projKey] = !openDetails[projKey];
+  const section = document.getElementById(projKey + '-detail');
+  const btn = section.previousElementSibling;
+  section.classList.toggle('open', openDetails[projKey]);
+  btn.classList.toggle('open', openDetails[projKey]);
+  btn.querySelector('span').textContent = openDetails[projKey] ? 'Hide detailed tasks' : 'View detailed tasks';
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress and notes to original state?')) return;
+  state = JSON.parse(JSON.stringify(SEED));
+  activeView = { p1: 'P4', p2: 'P3' };
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('last-updated').textContent = 'Last updated: —';
+  document.getElementById('p1-notes').value = '';
+  document.getElementById('p2-notes').value = '';
+  render();
+}
+
+function render() {
+  ['p1', 'p2'].forEach(k => {
+    renderPhases(k);
+    renderSummary(k);
+    renderPills(k);
+    renderTasks(k);
+  });
+}
+
+window.toggleTask = toggleTask;
+window.toggleDetail = toggleDetail;
+window.resetAll = resetAll;
+
+loadState();
+render();
+document.getElementById('p1-notes').value = state.p1.notes;
+document.getElementById('p2-notes').value = state.p2.notes;
+['p1', 'p2'].forEach(k => {
+  document.getElementById(k + '-notes').addEventListener('input', e => {
+    state[k].notes = e.target.value;
+    saveState();
+  });
+});
+</script>
+
+</body>
+</html>
